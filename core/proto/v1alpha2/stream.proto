@@ -1,4 +1,4 @@
-// Apibara Node service.
+// Apibara Stream service.
 syntax = "proto3";
 
 package apibara.node.v1alpha2;

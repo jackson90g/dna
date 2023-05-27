@@ -18,7 +18,7 @@ use tracing::info;
 use common::{Devnet, DevnetClient};
 
 #[tokio::test]
-#[ignore]
+// #[ignore]
 async fn test_reorg_from_client_pov() {
     init_opentelemetry().unwrap();
 
@@ -38,6 +38,7 @@ async fn test_reorg_from_client_pov() {
                 wait_for_rpc: true,
                 devnet: true,
                 use_metadata: Vec::default(),
+                websocket_address: None,
             };
             start_node(args, cts).await.unwrap();
         }

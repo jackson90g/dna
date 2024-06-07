@@ -1,6 +1,6 @@
 use apibara_dna_common::{
-    core::Cursor,
     error::{DnaError, Result},
+    ingestion::ChainChange,
 };
 use error_stack::ResultExt;
 use futures_util::Stream;
@@ -14,18 +14,6 @@ use super::RpcProvider;
 
 pub struct ChainTracker {
     provider: RpcProvider,
-}
-
-#[derive(Debug, Clone)]
-pub enum ChainChange {
-    /// First message in the stream, with the starting state.
-    Initialize { head: Cursor, finalized: Cursor },
-    /// A new head has been detected.
-    NewHead(Cursor),
-    /// A new finalized block has been detected.
-    NewFinalized(Cursor),
-    /// The chain reorganized.
-    Invalidate,
 }
 
 impl ChainTracker {

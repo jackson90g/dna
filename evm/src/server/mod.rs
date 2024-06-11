@@ -3,6 +3,7 @@ use std::net::SocketAddr;
 use apibara_dna_common::{
     error::{DnaError, Result},
     ingestion::SnapshotChange,
+    server::CursorProducerService,
     storage::{LocalStorageBackend, StorageBackend},
 };
 use apibara_dna_protocol::dna::stream::dna_stream_file_descriptor_set;
@@ -12,9 +13,8 @@ use tokio_util::sync::CancellationToken;
 use tonic::transport::Server as TonicServer;
 use tracing::info;
 
-use crate::server::{cursor_producer::CursorProducerService, service::DnaService};
+use crate::server::service::DnaService;
 
-mod cursor_producer;
 mod filter;
 mod service;
 

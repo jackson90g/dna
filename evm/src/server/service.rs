@@ -3,6 +3,7 @@ use std::{ops::RangeInclusive, time::Duration};
 use apibara_dna_common::{
     core::Cursor,
     error::{DnaError, Result},
+    server::{BlockNumberOrCursor, CursorProducer, NextBlock},
     storage::{LocalStorageBackend, StorageBackend},
 };
 use apibara_dna_protocol::{
@@ -24,16 +25,12 @@ use tokio_stream::wrappers::ReceiverStream;
 use tonic::Request;
 use tracing::{debug, error};
 
-use crate::{
-    segment::{
-        store::{self, SingleBlock},
-        BlockSegment, BlockSegmentReader, BlockSegmentReaderOptions, SegmentGroupExt,
-        SegmentGroupReader, SingleBlockReader,
-    },
-    server::cursor_producer::NextBlock,
+use crate::segment::{
+    store::{self, SingleBlock},
+    BlockSegment, BlockSegmentReader, BlockSegmentReaderOptions, SegmentGroupExt,
+    SegmentGroupReader, SingleBlockReader,
 };
 
-use super::cursor_producer::{BlockNumberOrCursor, CursorProducer};
 use super::filter::SegmentFilter;
 
 type TonicResult<T> = std::result::Result<T, tonic::Status>;

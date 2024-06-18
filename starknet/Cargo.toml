@@ -28,7 +28,6 @@ bytecheck.workspace = true
 bytes.workspace = true
 clap.workspace = true
 error-stack.workspace = true
-flatbuffers.workspace = true
 governor.workspace = true
 hex.workspace = true
 futures-util.workspace = true

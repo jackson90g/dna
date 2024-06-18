@@ -1,0 +1,48 @@
+[package]
+name = "apibara-dna-beaconchain"
+version = "0.0.0"
+edition.workspace = true
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[lib]
+name = "apibara_dna_beaconchain"
+path = "src/lib.rs"
+
+[[bin]]
+name = "apibara-dna-beaconchain"
+path = "src/bin.rs"
+
+[dependencies]
+apibara-observability = { path = "../observability" }
+apibara-dna-common = { path = "../common" }
+apibara-dna-protocol = { path = "../protocol" }
+async-channel.workspace = true
+async-trait.workspace = true
+bytecheck.workspace = true
+bytes.workspace = true
+clap.workspace = true
+error-stack.workspace = true
+governor.workspace = true
+hex.workspace = true
+futures-util.workspace = true
+memmap2.workspace = true
+prost.workspace = true
+prost-types.workspace = true
+roaring.workspace = true
+rkyv.workspace = true
+tonic.workspace = true
+tonic-reflection.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-opentelemetry.workspace = true
+
+[target.'cfg(not(windows))'.dependencies]
+jemallocator.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true

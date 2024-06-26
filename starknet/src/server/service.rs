@@ -65,14 +65,11 @@ where
 
     #[tracing::instrument(skip_all)]
     pub async fn segment_options(&self) -> Result<SegmentOptions> {
-        for _ in 0..5 {
-            if let Some(segment_options) = self.cursor_producer.segment_options().await {
-                return Ok(segment_options);
-            }
-            tokio::time::sleep(Duration::from_secs(1)).await;
-        }
-
-        Err(DnaError::Fatal).attach_printable("failed to get segment options")
+        self.cursor_producer
+            .segment_options_with_retry(Duration::from_secs(1), 5)
+            .await
+            .ok_or(DnaError::Fatal)
+            .attach_printable("failed to get segment options")
     }
 }
 

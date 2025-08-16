@@ -11,12 +11,12 @@ name = "apibara_dna_protocol"
 path = "src/lib.rs"
 
 [dependencies]
-error-stack.workspace = true
 hex.workspace = true
 pin-project.workspace = true
 prost.workspace = true
 prost-types.workspace = true
 serde.workspace = true
+snafu.workspace = true
 tonic.workspace = true
 tokio-stream.workspace = true
 
